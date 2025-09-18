@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Proyecto</title>
+    <style>
+        /* Tus estilos existentes */
+        body { font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body>
+    <!-- Tu contenido existente -->
+    <h1>Mi Sitio Web</h1>
+    <p>Contenido de mi sitio...</p>
+
+    <!-- Chat AI -->
+    <iframe 
+        id="chat-iframe"
+        src="http://localhost:54328/chat" 
+        title="AI Chat"
+        style="
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 64px;
+            height: 64px;
+            border: 0;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 2147483000;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        "
+    ></iframe>
+
+    <script>
+        const iframe = document.getElementById('chat-iframe');
+        
+        // Escuchar mensajes del iframe para redimensionar
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'ai-chat-bubble-state') {
+                const { open, closed } = event.data.payload;
+                
+                if (closed) {
+                    iframe.style.display = 'none';
+                } else if (open) {
+                    iframe.style.width = '360px';
+                    iframe.style.height = '420px';
+                    iframe.style.borderRadius = '16px';
+                } else {
+                    iframe.style.width = '64px';
+                    iframe.style.height = '64px';
+                    iframe.style.borderRadius = '50%';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
