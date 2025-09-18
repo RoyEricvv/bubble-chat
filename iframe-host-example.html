@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de integración con iframe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.6;
+            color: #666;
+        }
+        #chat-iframe {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+            z-index: 2147483000;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .minimized {
+            width: 64px !important;
+            height: 64px !important;
+            border-radius: 50% !important;
+        }
+        .open {
+            width: 360px !important;
+            height: 420px !important;
+        }
+        .closed {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Mi Sitio Web</h1>
+        <p>Este es un ejemplo de cómo integrar el chat AI usando iframe con redimensionamiento automático.</p>
+        <p>El iframe se redimensionará automáticamente cuando:</p>
+        <ul>
+            <li>Hagas clic en el botón flotante (se expande a 360x420px)</li>
+            <li>Minimices el chat (se reduce a 64x64px)</li>
+            <li>Cierres el chat (se oculta completamente)</li>
+        </ul>
+        <p>Puedes probar escribiendo "¿Cómo estás?" en el chat.</p>
+    </div>
+
+    <!-- Iframe del chat -->
+    <iframe 
+        id="chat-iframe"
+        src="http://localhost:54328/chat" 
+        title="AI Chat"
+        class="minimized"
+    ></iframe>
+
+    <script>
+        const iframe = document.getElementById('chat-iframe');
+        
+        // Escuchar mensajes del iframe
+        window.addEventListener('message', function(event) {
+            // Verificar que el mensaje sea del chat
+            if (event.data && event.data.type === 'ai-chat-bubble-state') {
+                const { open, closed } = event.data.payload;
+                
+                // Remover todas las clases de estado
+                iframe.classList.remove('minimized', 'open', 'closed');
+                
+                if (closed) {
+                    iframe.classList.add('closed');
+                } else if (open) {
+                    iframe.classList.add('open');
+                } else {
+                    iframe.classList.add('minimized');
+                }
+            }
+        });
+
+        // Opcional: Manejar errores de carga del iframe
+        iframe.addEventListener('error', function() {
+            console.error('Error al cargar el chat iframe');
+        });
+    </script>
+</body>
+</html>

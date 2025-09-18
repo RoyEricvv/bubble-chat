@@ -1,0 +1,34 @@
+<div class="ai-chat-bubble">
+  <button class="ai-chat-fab" (click)="toggleOpen()" aria-label="Abrir chat" *ngIf="!isClosed()">
+    💬
+  </button>
+
+  <section class="ai-chat-panel" *ngIf="isOpen() && !isClosed()">
+    <header class="ai-chat-header">
+      <div class="ai-chat-title">Chat</div>
+      <div class="ai-chat-actions">
+        <button class="ai-icon" (click)="minimize()" aria-label="Minimizar">_</button>
+        <button class="ai-icon" (click)="close()" aria-label="Cerrar">×</button>
+      </div>
+    </header>
+
+    <div class="ai-chat-messages">
+      <div class="msg" [class.user]="m.role === 'user'" [class.bot]="m.role === 'bot'" *ngFor="let m of messages()">
+        <div class="bubble">{{ m.content }}</div>
+      </div>
+    </div>
+
+    <footer class="ai-chat-input">
+      <textarea
+        placeholder="Escribe un mensaje..."
+        [ngModel]="inputText()"
+        (ngModelChange)="inputText.set($event)"
+        (keydown)="onKeyDown($event)"
+        rows="2"
+      ></textarea>
+      <button (click)="send()" class="ai-send">Enviar</button>
+    </footer>
+  </section>
+</div>
+
+
